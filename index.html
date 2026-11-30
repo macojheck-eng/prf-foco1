@@ -3,93 +3,251 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PRF Rumo à Posse - Plataforma de Estudos</title>
+    <title>PRF | Rumo à Posse — Plataforma Tática de Estudos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <div class="header-content">
-            <h1>🚔 PRF | Rumo à Posse</h1>
-            <p>Preparação Estratégica • Banca Cebraspe (Certo / Errado)</p>
+    <!-- BARRA SUPERIOR / HEADER -->
+    <header class="topbar">
+        <div class="topbar-container">
+            <div class="brand">
+                <div class="brand-badge">PRF</div>
+                <div>
+                    <h1>Rumo à Posse <span class="tag-edital">Cebraspe</span></h1>
+                    <p>Sistema Inteligente de Preparação • 120 Itens (Certo / Errado)</p>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-btn active" onclick="mudarAba('dashboard', this)">
+                    <span class="nav-icon">📊</span> Painel Geral
+                </button>
+                <button class="nav-btn" onclick="mudarAba('estudo', this)">
+                    <span class="nav-icon">📚</span> Estudar Edital
+                </button>
+                <button class="nav-btn" onclick="mudarAba('simulado', this)">
+                    <span class="nav-icon">🎯</span> Simulado
+                </button>
+                <button class="nav-btn" onclick="mudarAba('erros', this)">
+                    <span class="nav-icon">⚠️</span> Revisar Erros
+                    <span class="badge-contador" id="badge-erros">0</span>
+                </button>
+            </nav>
         </div>
-        <nav>
-            <button class="nav-btn active" onclick="mudarAba('dashboard')">📊 Painel</button>
-            <button class="nav-btn" onclick="mudarAba('estudo')">📚 Material de Estudo</button>
-            <button class="nav-btn" onclick="mudarAba('simulado')">🎯 Simulado Cebraspe</button>
-        </nav>
     </header>
 
-    <main>
-        <!-- ABA 1: PAINEL DE DESEMPENHO -->
+    <main class="container">
+        <!-- =========================================================
+             ABA 1: PAINEL DE DESEMPENHO E PROGRESSO DO EDITAL
+        ========================================================== -->
         <section id="dashboard" class="aba ativa">
-            <div class="cards-grid">
-                <div class="card">
-                    <h3>Questões Resolvidas</h3>
-                    <p class="destaque" id="stat-total">0</p>
+            <!-- Banner de Boas-vindas e Ação Rápida -->
+            <div class="hero-banner">
+                <div class="hero-text">
+                    <span class="hero-pill">🚀 FOCO NA APROVAÇÃO</span>
+                    <h2>Sua Central de Treinamento PRF</h2>
+                    <p>Acompanhe sua nota líquida no padrão Cebraspe (1 errada anula 1 certa), controle os tópicos estudados e elimine suas falhas no Caderno de Erros.</p>
                 </div>
-                <div class="card">
-                    <h3>Acertos</h3>
-                    <p class="destaque verde" id="stat-acertos">0</p>
-                </div>
-                <div class="card">
-                    <h3>Erros</h3>
-                    <p class="destaque vermelho" id="stat-erros">0</p>
-                </div>
-                <div class="card">
-                    <h3>Pontuação Líquida</h3>
-                    <p class="destaque azul" id="stat-liquida">0</p>
-                    <small>(1 errada anula 1 certa)</small>
+                <div class="hero-actions">
+                    <button class="btn-primary" onclick="irParaAba('simulado')">🎯 Iniciar Simulado Agora</button>
+                    <button class="btn-outline" onclick="irParaAba('estudo')">📚 Continuar Estudos</button>
                 </div>
             </div>
 
-            <div class="box-info">
-                <h2>🔥 Raio-X Estratégico PRF (Base: Editais 2018 e 2021)</h2>
-                <p>A prova da PRF é dividida em 3 Blocos (120 itens). O segredo da aprovação está em dominar os temas de maior peso:</p>
-                <ul>
-                    <li><strong>Bloco I (55 itens):</strong> Língua Portuguesa (peso altíssimo), RLM, Informática, Física, Ética, Geopolítica e Língua Estrangeira.</li>
-                    <li><strong>Bloco II (30 itens):</strong> Legislação de Trânsito (CTB + Resoluções CONTRAN) — <em>É a matéria mais importante da prova!</em></li>
-                    <li><strong>Bloco III (35 itens):</strong> Direito Administrativo, Constitucional, Penal, Processual Penal, Legislação Especial e Direitos Humanos.</li>
-                </ul>
-                <button class="btn-secundario" onclick="zerarEstatisticas()">Zerar Histórico de Desempenho</button>
+            <!-- Cards de Métricas -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span>Questões Feitas</span>
+                        <span class="metric-icon bg-slate">📝</span>
+                    </div>
+                    <div class="metric-value" id="stat-total">0</div>
+                    <div class="metric-sub">Total respondido (sem brancos)</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span>Acertos</span>
+                        <span class="metric-icon bg-green">✅</span>
+                    </div>
+                    <div class="metric-value text-green" id="stat-acertos">0</div>
+                    <div class="metric-sub" id="stat-taxa-acerto">0% de precisão</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span>Erros</span>
+                        <span class="metric-icon bg-red">❌</span>
+                    </div>
+                    <div class="metric-value text-red" id="stat-erros">0</div>
+                    <div class="metric-sub">Anulam pontos líquidos</div>
+                </div>
+
+                <div class="metric-card highlight-card">
+                    <div class="metric-top">
+                        <span>Nota Líquida</span>
+                        <span class="metric-icon bg-yellow">🏆</span>
+                    </div>
+                    <div class="metric-value text-yellow" id="stat-liquida">0</div>
+                    <div class="metric-sub">Acertos − Erros (Padrão PRF)</div>
+                </div>
+            </div>
+
+            <!-- Barra de Progresso do Edital -->
+            <div class="panel-box progresso-box">
+                <div class="progresso-header">
+                    <div>
+                        <h3>📈 Progresso nos Tópicos do Edital</h3>
+                        <p>Marque os resumos como concluídos na aba <strong>Estudar Edital</strong> para acompanhar sua evolução.</p>
+                    </div>
+                    <span class="progresso-percentual" id="progresso-texto">0% concluído</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progresso-barra" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <!-- Mapa Estratégico dos 3 Blocos -->
+            <div class="panel-box">
+                <div class="section-title-row">
+                    <div>
+                        <h3>🗺️ Estrutura Oficial da Prova PRF (120 Itens)</h3>
+                        <p>Distribuição baseada nos últimos editais (Cebraspe) para direcionar seu tempo de estudo:</p>
+                    </div>
+                </div>
+
+                <div class="blocos-grid">
+                    <div class="bloco-card">
+                        <div class="bloco-header">
+                            <span class="bloco-tag">BLOCO I</span>
+                            <span class="bloco-qtd">55 Itens</span>
+                        </div>
+                        <h4>Conhecimentos Básicos</h4>
+                        <ul>
+                            <li><strong>Língua Portuguesa:</strong> ~18–20 questões (peso decisivo)</li>
+                            <li><strong>Raciocínio Lógico-Matemático:</strong> ~8 questões</li>
+                            <li><strong>Informática:</strong> ~6 questões</li>
+                            <li><strong>Física:</strong> ~6 questões</li>
+                            <li><strong>Ética & Geopolítica:</strong> ~8 questões</li>
+                            <li><strong>Inglês ou Espanhol:</strong> ~5 questões</li>
+                        </ul>
+                    </div>
+
+                    <div class="bloco-card bloco-destaque">
+                        <div class="bloco-header">
+                            <span class="bloco-tag tag-gold">BLOCO II • CORAÇÃO DA PROVA</span>
+                            <span class="bloco-qtd">30 Itens</span>
+                        </div>
+                        <h4>Legislação de Trânsito</h4>
+                        <ul>
+                            <li><strong>CTB (Lei 9.503/97):</strong> Normas de circulação, infrações, penalidades e crimes de trânsito.</li>
+                            <li><strong>Resoluções CONTRAN:</strong> Alcoolemia (Res. 432), pesos e dimensões, transporte de cargas e equipamentos obrigatórios.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bloco-card">
+                        <div class="bloco-header">
+                            <span class="bloco-tag">BLOCO III</span>
+                            <span class="bloco-qtd">35 Itens</span>
+                        </div>
+                        <h4>Conhecimentos Específicos</h4>
+                        <ul>
+                            <li><strong>Direito Constitucional & Adm.:</strong> ~14 questões</li>
+                            <li><strong>Direito Penal & Proc. Penal:</strong> ~12 questões</li>
+                            <li><strong>Legislação Especial:</strong> ~5 questões (Drogas, Desarmamento, Abuso)</li>
+                            <li><strong>Direitos Humanos:</strong> ~4 questões</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="danger-zone">
+                    <button class="btn-danger-ghost" onclick="zerarEstatisticas()">🗑️ Resetar Estatísticas e Progresso</button>
+                </div>
             </div>
         </section>
 
-        <!-- ABA 2: MATERIAL DE ESTUDO -->
+        <!-- =========================================================
+             ABA 2: MATERIAL DE ESTUDO INTERATIVO
+        ========================================================== -->
         <section id="estudo" class="aba">
-            <div class="filtro-bar">
-                <label for="filtro-materia">Filtrar Matéria:</label>
-                <select id="filtro-materia" onchange="renderizarMaterial()">
-                    <option value="todas">Todas as Matérias</option>
-                    <option value="Legislação de Trânsito">Legislação de Trânsito (CTB)</option>
-                    <option value="Direito Penal e Processual">Direito Penal e Processual</option>
-                    <option value="Direito Constitucional e Adm">Direito Constitucional e Adm.</option>
-                    <option value="Língua Portuguesa">Língua Portuguesa</option>
-                    <option value="Física e RLM">Física e RLM</option>
-                </select>
-            </div>
-            <div id="lista-materiais" class="materiais-container"></div>
-        </section>
-
-        <!-- ABA 3: SIMULADO CEBRASPE -->
-        <section id="simulado" class="aba">
-            <div class="simulado-controles">
-                <div>
-                    <label for="simulado-materia">Matéria do Simulado:</label>
-                    <select id="simulado-materia" onchange="iniciarSimulado()">
-                        <option value="todas">Simulado Geral (Todas)</option>
-                        <option value="Legislação de Trânsito">Legislação de Trânsito</option>
-                        <option value="Direito Penal e Processual">Direito Penal e Processual</option>
-                        <option value="Direito Constitucional e Adm">Direito Constitucional e Adm.</option>
-                        <option value="Língua Portuguesa">Língua Portuguesa</option>
-                        <option value="Física e RLM">Física e RLM</option>
+            <div class="toolbar">
+                <div class="toolbar-group">
+                    <label for="filtro-materia">Disciplina:</label>
+                    <select id="filtro-materia" onchange="renderizarMaterial()">
+                        <option value="todas">📚 Todas as Disciplinas (Edital Completo)</option>
+                        <option value="Legislação de Trânsito">🚔 Bloco II — Legislação de Trânsito (CTB + CONTRAN)</option>
+                        <option value="Língua Portuguesa">✍️ Bloco I — Língua Portuguesa</option>
+                        <option value="RLM e Física">📐 Bloco I — RLM e Física</option>
+                        <option value="Informática">💻 Bloco I — Informática</option>
+                        <option value="Ética e Geopolítica">🌎 Bloco I — Ética e Geopolítica</option>
+                        <option value="Língua Estrangeira">🌐 Bloco I — Língua Estrangeira</option>
+                        <option value="Direito Constitucional">⚖️ Bloco III — Direito Constitucional</option>
+                        <option value="Direito Administrativo">🏛️ Bloco III — Direito Administrativo</option>
+                        <option value="Direito Penal">🚓 Bloco III — Direito Penal</option>
+                        <option value="Direito Processual Penal">🔎 Bloco III — Direito Processual Penal</option>
+                        <option value="Legislação Especial">📜 Bloco III — Legislação Especial</option>
+                        <option value="Direitos Humanos">🤝 Bloco III — Direitos Humanos</option>
                     </select>
                 </div>
-                <div class="timer">⏱️ Tempo: <span id="cronometro">00:00</span></div>
+
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="busca-material" placeholder="Pesquisar lei, tema ou palavra-chave (ex: flagrante, crase, 306)..." onkeyup="renderizarMaterial()">
+                </div>
             </div>
 
-            <div id="area-questao" class="questao-box">
-                <!-- Preenchido via JS -->
+            <div id="lista-materiais" class="materiais-grid"></div>
+        </section>
+
+        <!-- =========================================================
+             ABA 3: SIMULADO CEBRASPE IMERSIVO
+        ========================================================== -->
+        <section id="simulado" class="aba">
+            <div class="toolbar">
+                <div class="toolbar-group">
+                    <label for="simulado-materia">Caderno de Questões:</label>
+                    <select id="simulado-materia" onchange="iniciarSimulado()">
+                        <option value="todas">🎯 Simulado Geral (Todas as Matérias)</option>
+                        <option value="Legislação de Trânsito">🚔 Legislação de Trânsito (CTB + CONTRAN)</option>
+                        <option value="Língua Portuguesa">✍️ Língua Portuguesa</option>
+                        <option value="RLM e Física">📐 RLM e Física</option>
+                        <option value="Informática">💻 Informática</option>
+                        <option value="Ética e Geopolítica">🌎 Ética e Geopolítica</option>
+                        <option value="Direito Constitucional">⚖️ Direito Constitucional</option>
+                        <option value="Direito Administrativo">🏛️ Direito Administrativo</option>
+                        <option value="Direito Penal">🚓 Direito Penal</option>
+                        <option value="Direito Processual Penal">🔎 Direito Processual Penal</option>
+                        <option value="Legislação Especial">📜 Legislação Especial</option>
+                        <option value="Direitos Humanos">🤝 Direitos Humanos</option>
+                    </select>
+                </div>
+
+                <div class="simulado-status">
+                    <span class="atalho-dica" title="Use as teclas C, E, B ou Enter no teclado">⌨️ Atalhos: [C] [E] [B]</span>
+                    <div class="timer-pill">⏱️ <span id="cronometro">00:00</span></div>
+                </div>
             </div>
+
+            <!-- Barra de progresso do simulado atual -->
+            <div class="simulado-progress-track">
+                <div class="simulado-progress-fill" id="simulado-barra" style="width: 0%;"></div>
+            </div>
+
+            <div id="area-questao" class="questao-card"></div>
+        </section>
+
+        <!-- =========================================================
+             ABA 4: CADERNO DE ERROS
+        ========================================================== -->
+        <section id="erros" class="aba">
+            <div class="panel-box" style="margin-bottom: 20px;">
+                <h3>⚠️ Caderno de Erros — Revisão Ativa</h3>
+                <p>Aqui ficam armazenadas todas as questões que você errou. Refaça cada item e acerte para eliminá-lo da sua lista de pendências.</p>
+            </div>
+            <div id="lista-erros"></div>
         </section>
     </main>
 
