@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRF Rumo à Posse - Plataforma de Estudos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>🚔 PRF | Rumo à Posse</h1>
+            <p>Preparação Estratégica • Banca Cebraspe (Certo / Errado)</p>
+        </div>
+        <nav>
+            <button class="nav-btn active" onclick="mudarAba('dashboard')">📊 Painel</button>
+            <button class="nav-btn" onclick="mudarAba('estudo')">📚 Material de Estudo</button>
+            <button class="nav-btn" onclick="mudarAba('simulado')">🎯 Simulado Cebraspe</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ABA 1: PAINEL DE DESEMPENHO -->
+        <section id="dashboard" class="aba ativa">
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Questões Resolvidas</h3>
+                    <p class="destaque" id="stat-total">0</p>
+                </div>
+                <div class="card">
+                    <h3>Acertos</h3>
+                    <p class="destaque verde" id="stat-acertos">0</p>
+                </div>
+                <div class="card">
+                    <h3>Erros</h3>
+                    <p class="destaque vermelho" id="stat-erros">0</p>
+                </div>
+                <div class="card">
+                    <h3>Pontuação Líquida</h3>
+                    <p class="destaque azul" id="stat-liquida">0</p>
+                    <small>(1 errada anula 1 certa)</small>
+                </div>
+            </div>
+
+            <div class="box-info">
+                <h2>🔥 Raio-X Estratégico PRF (Base: Editais 2018 e 2021)</h2>
+                <p>A prova da PRF é dividida em 3 Blocos (120 itens). O segredo da aprovação está em dominar os temas de maior peso:</p>
+                <ul>
+                    <li><strong>Bloco I (55 itens):</strong> Língua Portuguesa (peso altíssimo), RLM, Informática, Física, Ética, Geopolítica e Língua Estrangeira.</li>
+                    <li><strong>Bloco II (30 itens):</strong> Legislação de Trânsito (CTB + Resoluções CONTRAN) — <em>É a matéria mais importante da prova!</em></li>
+                    <li><strong>Bloco III (35 itens):</strong> Direito Administrativo, Constitucional, Penal, Processual Penal, Legislação Especial e Direitos Humanos.</li>
+                </ul>
+                <button class="btn-secundario" onclick="zerarEstatisticas()">Zerar Histórico de Desempenho</button>
+            </div>
+        </section>
+
+        <!-- ABA 2: MATERIAL DE ESTUDO -->
+        <section id="estudo" class="aba">
+            <div class="filtro-bar">
+                <label for="filtro-materia">Filtrar Matéria:</label>
+                <select id="filtro-materia" onchange="renderizarMaterial()">
+                    <option value="todas">Todas as Matérias</option>
+                    <option value="Legislação de Trânsito">Legislação de Trânsito (CTB)</option>
+                    <option value="Direito Penal e Processual">Direito Penal e Processual</option>
+                    <option value="Direito Constitucional e Adm">Direito Constitucional e Adm.</option>
+                    <option value="Língua Portuguesa">Língua Portuguesa</option>
+                    <option value="Física e RLM">Física e RLM</option>
+                </select>
+            </div>
+            <div id="lista-materiais" class="materiais-container"></div>
+        </section>
+
+        <!-- ABA 3: SIMULADO CEBRASPE -->
+        <section id="simulado" class="aba">
+            <div class="simulado-controles">
+                <div>
+                    <label for="simulado-materia">Matéria do Simulado:</label>
+                    <select id="simulado-materia" onchange="iniciarSimulado()">
+                        <option value="todas">Simulado Geral (Todas)</option>
+                        <option value="Legislação de Trânsito">Legislação de Trânsito</option>
+                        <option value="Direito Penal e Processual">Direito Penal e Processual</option>
+                        <option value="Direito Constitucional e Adm">Direito Constitucional e Adm.</option>
+                        <option value="Língua Portuguesa">Língua Portuguesa</option>
+                        <option value="Física e RLM">Física e RLM</option>
+                    </select>
+                </div>
+                <div class="timer">⏱️ Tempo: <span id="cronometro">00:00</span></div>
+            </div>
+
+            <div id="area-questao" class="questao-box">
+                <!-- Preenchido via JS -->
+            </div>
+        </section>
+    </main>
+
+    <script src="dados.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
