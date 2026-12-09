@@ -788,8 +788,153 @@ select:focus {
     margin-bottom: 16px;
 }
 
+/* =========================================================
+   AJUSTES E COMPLEMENTOS (v4)
+========================================================= */
+.material-conteudo {
+    white-space: pre-line;
+}
+
+.contagem {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: -6px 0 14px 4px;
+}
+
+/* Botões do rodapé do painel */
+.danger-zone {
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Desempenho por matéria */
+.desempenho-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.materia-row-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+    font-size: 0.92rem;
+}
+
+.materia-meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.materia-row .progress-track {
+    height: 8px;
+}
+
+/* Destaque da resposta no simulado */
+.btn-opcao.escolhida {
+    opacity: 1;
+    box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.55);
+}
+
+.btn-opcao.gabarito {
+    opacity: 1;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.75);
+}
+
+.btn-opcao.escolhida.gabarito {
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.9);
+}
+
+/* Acessibilidade: foco visível por teclado */
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--prf-gold);
+    outline-offset: 2px;
+}
+
+/* Tela de resultado do simulado */
+.resultado-final {
+    text-align: center;
+    padding: 12px 0;
+}
+
+.resultado-emoji {
+    font-size: 3rem;
+    margin-bottom: 8px;
+}
+
+.resultado-final h2 {
+    margin-bottom: 6px;
+}
+
+.resultado-final > p {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+.resultado-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+    max-width: 640px;
+    margin: 0 auto 24px;
+}
+
+.resultado-item {
+    background: var(--bg-body);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.resultado-item span {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.resultado-item strong {
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+.resultado-acoes {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Estado vazio (caderno de erros) */
+.vazio-box {
+    text-align: center;
+    padding: 36px;
+}
+
+.vazio-emoji {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
 @media (max-width: 640px) {
     .questao-card { padding: 20px; }
     .atalho-dica { display: none; }
     .hero-banner { padding: 20px; }
+    .nav-menu { width: 100%; }
+    .nav-btn { flex: 1 1 auto; justify-content: center; padding: 8px 10px; font-size: 0.82rem; }
+    .search-box { min-width: 100%; }
 }
